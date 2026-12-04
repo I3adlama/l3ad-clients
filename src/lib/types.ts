@@ -375,6 +375,8 @@ export interface StoryVisualCopy {
     caption?: string;
     /** Shown in the browser bar; defaults to the client name. */
     name?: string;
+    /** The client's own mark, shown in the browser sketch and on the phone. */
+    logo?: string;
     nav?: string[];
     cta?: string;
     line1?: string;
@@ -452,6 +454,8 @@ export interface StoryData {
     visual: StoryVisual;
     name: string;
     tag: string;
+    /** Optional: what this piece costs on its own, shown beside its name. */
+    price?: string;
     one_liner: string;
     get: string[];
     need: string;
@@ -490,11 +494,15 @@ export interface StoryData {
   investment: {
     heading: string;
     sub: string;
-    one_time: { label: string; price: string; was?: string; note: string };
+    one_time: { label: string; price: string; was?: string; note: string; points?: string[] };
     monthly: {
       label: string;
       price: string;
+      /** Optional line above the rows, for a plan priced piece by piece. */
+      rows_label?: string;
       rows: { label: string; detail: string; price: string }[];
+      /** Optional closing lines under the rows: the pieces added up, and the price together. */
+      totals?: { label: string; value: string; tone?: "strike" | "total" | "save" }[];
     };
     ad_budget: { label: string; price: string; note: string; icon?: string };
     terms: string;

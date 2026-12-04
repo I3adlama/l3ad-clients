@@ -46,6 +46,8 @@
   --sp-gold: #f29a1f;
   --sp-coral: #e2553d;
   --display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --sp-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.27 0 0 0 0 0.14 0 0 0 0.8 -0.27'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --sp-grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.28 0 0 0 0 0.12 0 0 0 0.34 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   /* Playfair's default figures sit low like lowercase letters. Full-height figures
      read better in stats and sit centred in the numbered chips. */
   font-variant-numeric: lining-nums;
@@ -100,27 +102,41 @@
 /* ---- Page ground: warm sand, the ocean low on the left, the sunset high on the right */
 
 .sp--coastal .sp-bg__glow--a {
-  background: radial-gradient(circle, rgb(23 144 196 / 0.28), transparent 62%);
+  background: radial-gradient(circle, rgb(86 190 224 / 0.34), transparent 62%);
 }
 
 .sp--coastal .sp-bg__glow--b {
   background: radial-gradient(circle, rgb(240 118 62 / 0.3), transparent 62%);
 }
 
+/* Texture: tide lines running across the sand, and a paper grain over everything */
+.sp--coastal .sp-bg {
+  background:
+    radial-gradient(75% 55% at 100% 0%, rgb(246 150 70 / 0.22), transparent 70%),
+    radial-gradient(75% 60% at 0% 100%, rgb(86 190 224 / 0.26), transparent 70%),
+    linear-gradient(180deg, #fdf3e7 0%, #fcecdc 55%, #fae4d3 100%);
+}
+
 .sp--coastal .sp-bg__grid {
-  background-image: radial-gradient(circle, rgb(15 42 77 / 0.12) 1px, transparent 1.4px);
-  background-size: 28px 28px;
-  background-position: 14px 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='240' viewBox='0 0 480 240'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg stroke='%230b6fa0' stroke-width='1.4'%3E%3Cpath d='M0 30C60 10 180 10 240 30S420 50 480 30' opacity='.2'/%3E%3Cpath d='M0 90C60 110 180 110 240 90S420 70 480 90' opacity='.13'/%3E%3Cpath d='M0 150C60 130 180 130 240 150S420 170 480 150' opacity='.2'/%3E%3Cpath d='M0 210C60 230 180 230 240 210S420 190 480 210' opacity='.13'/%3E%3C/g%3E%3Cg stroke='%23e2553d' stroke-width='1'%3E%3Cpath d='M0 60C60 46 180 46 240 60S420 74 480 60' opacity='.14'/%3E%3Cpath d='M0 180C60 194 180 194 240 180S420 166 480 180' opacity='.14'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: 480px 240px;
+  background-position: 0 0;
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 .sp--coastal .sp-bg__grain {
   mix-blend-mode: multiply;
-  opacity: 0.16;
+  opacity: 1;
+  background-image: var(--sp-grain);
+  background-size: 220px 220px;
 }
 
 .sp--coastal .sp-card {
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background-image: var(--sp-grain-soft);
+  background-size: 220px 220px;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.9),
     0 1px 0 rgb(15 42 77 / 0.04),
@@ -389,7 +405,6 @@
 
 /* Blocks that sat on a darker inset now sit on sand warmed by the sunset */
 .sp--coastal .sp-track,
-.sp--coastal .sp-key__stat,
 .sp--coastal .sp-calc {
   background: linear-gradient(160deg, #fff2e3, #fde1cc);
   border-color: rgb(226 85 61 / 0.24);
@@ -397,10 +412,6 @@
 
 .sp--coastal .sp-track {
   background: #fffdfa;
-}
-
-.sp--coastal .sp-factcard {
-  align-content: space-between;
 }
 
 .sp--coastal .sp-note {
@@ -432,8 +443,6 @@
 .sp--coastal .sp-svc__step { font-size: 1.03rem; }
 .sp--coastal .sp-tl__when { font-size: 1.02rem; }
 .sp--coastal .sp-tl__card ul { font-size: 1.04rem; }
-.sp--coastal .sp-key__stat small { font-size: 0.92rem; }
-.sp--coastal .sp-key__move p { font-size: 1.03rem; }
 .sp--coastal .sp-inv__rows small { font-size: 0.98rem; }
 .sp--coastal .sp-inv__ads p { font-size: 1.03rem; }
 .sp--coastal .sp-calc__out small { font-size: 1rem; }
@@ -489,4 +498,404 @@
   font-style: italic;
   font-weight: 500;
   letter-spacing: 0;
+}
+
+/* ==== Layout pass, 2026-12-03: stacked rows, centred key cards, the six-button grid ==== */
+
+/* ---- Facts: every card is a full row, text beside its chart, so no card is stretched to
+        match a taller neighbour */
+
+.sp--coastal .sp-factcard {
+  background: #fffdfa;
+}
+
+@media (min-width: 900px) {
+  .sp--coastal .sp-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .sp--coastal .sp-factcard {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: center;
+  }
+}
+
+.sp--coastal .sp-factcard__n {
+  margin-top: 1rem !important;
+}
+
+/* ---- The services opener: heading centred over six buttons, three across */
+
+.sp--coastal .sp-card:has(.sp-jump) .sp-head {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.sp--coastal .sp-card:has(.sp-jump) .sp-lede {
+  margin-inline: auto;
+}
+
+.sp--coastal .sp-jump {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 0 auto;
+}
+
+.sp--coastal .sp-jump a {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 0.55rem;
+  height: 100%;
+  padding: 1rem 0.9rem;
+  border-radius: 18px;
+  background: #fffdfa;
+  border-color: rgb(15 42 77 / 0.18);
+  font-size: 1.05rem;
+  line-height: 1.25;
+  box-shadow: 0 12px 24px -20px rgb(15 42 77 / 0.5);
+}
+
+@media (min-width: 820px) {
+  .sp--coastal .sp-jump {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sp--coastal .sp-jump a {
+    flex-direction: row;
+    gap: 0.7rem;
+    padding: 1rem 1.2rem;
+    text-align: left;
+  }
+}
+
+/* ---- What to expect: the cards stack, each one a row with its date on the left */
+
+.sp--coastal .sp-tl:not(.sp-tl--src) {
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.sp--coastal .sp-tl:not(.sp-tl--src) .sp-tl__card {
+  border-top: 1px solid var(--sp-line);
+  border-left: 6px solid var(--tl, var(--sp-you));
+  background: #fffdfa;
+}
+
+.sp--coastal .sp-tl__card h3 {
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+@media (min-width: 760px) {
+  .sp--coastal .sp-tl:not(.sp-tl--src) .sp-tl__card {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: center;
+    padding: 1.5rem 2rem 1.5rem 1.75rem;
+  }
+
+  .sp--coastal .sp-tl:not(.sp-tl--src) .sp-tl__top {
+    grid-column: 1;
+    grid-row: 1;
+    justify-content: flex-start;
+    gap: 0.9rem;
+  }
+
+  .sp--coastal .sp-tl:not(.sp-tl--src) .sp-tl__card h3 {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0.85rem 0 0;
+  }
+
+  .sp--coastal .sp-tl:not(.sp-tl--src) .sp-tl__card ul {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    gap: 0.7rem;
+  }
+}
+
+@media (min-width: 1040px) {
+  .sp--coastal .sp-tl:not(.sp-tl--src) .sp-tl__card ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 1.6rem;
+    align-items: start;
+  }
+
+  .sp--coastal .sp-tl:not(.sp-tl--src) .sp-tl__card li {
+    padding-left: 1.4rem;
+    border-left: 1px solid rgb(15 42 77 / 0.14);
+  }
+}
+
+/* ---- The opening: everything on the centre line, three figures in one band, and three
+        cards with their icon sitting on the top edge */
+
+.sp--coastal .sp-key__card {
+  text-align: center;
+  border-color: rgb(226 85 61 / 0.32);
+  background:
+    var(--sp-grain-soft),
+    radial-gradient(75% 46% at 50% 0%, rgb(242 154 31 / 0.2), rgb(242 154 31 / 0) 72%),
+    linear-gradient(180deg, #fffdfa, #fff5ea);
+  background-size: 220px 220px, auto, auto;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 34px 70px -42px rgb(190 62 60 / 0.5);
+}
+
+.sp--coastal .sp-key__card .sp-head {
+  display: grid;
+  justify-items: center;
+}
+
+.sp--coastal .sp-key__tag {
+  background: none;
+  color: var(--sp-teal);
+  padding: 0;
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  gap: 0.9rem;
+}
+
+.sp--coastal .sp-key__tag > i {
+  display: none;
+}
+
+.sp--coastal .sp-key__tag::before,
+.sp--coastal .sp-key__tag::after {
+  content: "";
+  width: 2.25rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--sp-gold), var(--sp-coral));
+  flex-shrink: 0;
+}
+
+.sp--coastal .sp-key__claim {
+  max-width: 21ch;
+  margin-inline: auto;
+}
+
+.sp--coastal .sp-key__card .sp-lede {
+  max-width: 56ch;
+  margin-inline: auto;
+}
+
+.sp--coastal .sp-key__stats {
+  gap: 0;
+  border-top: 1px solid rgb(15 42 77 / 0.16);
+  border-bottom: 1px solid rgb(15 42 77 / 0.16);
+}
+
+.sp--coastal .sp-key__stats > * + * {
+  border-top: 1px solid rgb(15 42 77 / 0.16);
+}
+
+@media (min-width: 820px) {
+  .sp--coastal .sp-key__stats > * + * {
+    border-top: 0;
+    border-left: 1px solid rgb(15 42 77 / 0.16);
+  }
+}
+
+.sp--coastal .sp-key__stat {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 1.9rem 1.5rem;
+}
+
+.sp--coastal .sp-key__stat b {
+  font-size: clamp(3.25rem, 6.5vw, 4.75rem);
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, #f29a1f, #e2553d 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
+}
+
+.sp--coastal .sp-key__stat p {
+  font-size: 1.1rem;
+  max-width: 24ch;
+  margin-inline: auto;
+}
+
+.sp--coastal .sp-key__stat small {
+  font-size: 1rem;
+}
+
+.sp--coastal .sp-key__moves {
+  margin-top: 3.4rem;
+  gap: 2.9rem 1.25rem;
+}
+
+.sp--coastal .sp-key__move {
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  text-align: center;
+  padding: 2.7rem 1.5rem 1.7rem;
+  background: #fffdfa;
+  border-color: rgb(15 42 77 / 0.16);
+  box-shadow: 0 18px 36px -28px rgb(15 42 77 / 0.5);
+}
+
+.sp--coastal .sp-key__move .sp-ico {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3.6rem;
+  height: 3.6rem;
+  font-size: 1.5rem;
+  box-shadow:
+    inset 0 0 0 2px var(--sp-text),
+    inset 0 0 0 3.5px var(--sp-gold),
+    0 10px 20px -10px rgb(15 42 77 / 0.7);
+}
+
+.sp--coastal .sp-key__move b {
+  font-size: 1.35rem;
+}
+
+.sp--coastal .sp-key__move p {
+  font-size: 1.05rem;
+  margin-top: 0.5rem;
+}
+
+.sp--coastal .sp-key__card > .sp-fine {
+  margin-inline: auto;
+}
+
+/* ---- Pricing: the price beside each piece, and the rows that add up */
+
+.sp--coastal .sp-svc__price {
+  background: #fffdfa;
+  border-color: rgb(226 85 61 / 0.45);
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+}
+
+.sp--coastal .sp-inv__points { font-size: 1.03rem; }
+.sp--coastal .sp-inv__rowslabel { font-size: 1rem; }
+.sp--coastal .sp-inv__rows b { font-size: 1.08rem; }
+.sp--coastal .sp-inv__rows li > span { font-size: 1.15rem; font-family: var(--font-body); font-weight: 700; }
+.sp--coastal .sp-inv__totals { font-size: 1.05rem; }
+.sp--coastal .sp-inv__totals dd { font-family: var(--font-body); }
+.sp--coastal .sp-inv__total--save { color: var(--sp-teal); }
+
+/* ---- Second pass on small text: nothing a person reads sits under 16px */
+
+.sp--coastal .sp-bars__cap,
+.sp--coastal .sp-vis__cap,
+.sp--coastal .sp-inv__rows small,
+.sp--coastal .sp-inv__note,
+.sp--coastal .sp-calc__out small,
+.sp--coastal .sp-cue {
+  font-size: 1rem;
+}
+
+.sp--coastal .sp-bar__top { font-size: 1.04rem; }
+.sp--coastal .sp-track b { font-size: 1.2rem; }
+.sp--coastal .sp-track p { font-size: 1.05rem; }
+.sp--coastal .sp-need b { font-size: 1.15rem; }
+.sp--coastal .sp-why p { font-size: 1.04rem; }
+.sp--coastal .sp-svc__get p { font-size: 1.05rem; }
+.sp--coastal .sp-intro__hi { font-size: 1rem; }
+
+/* ---- What it costs: two rows, the price on the left and what is in it on the right, so neither
+        card is left with an empty half */
+
+@media (min-width: 900px) {
+  .sp--coastal .sp-inv {
+    grid-template-columns: 1fr;
+  }
+
+  .sp--coastal .sp-inv__card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 3.25rem;
+    align-items: start;
+  }
+
+  .sp--coastal .sp-inv__card > * {
+    grid-column: 1;
+  }
+
+  .sp--coastal .sp-inv__points {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    margin: 0;
+    padding: 0 0 0 3.25rem;
+    border-top: 0;
+    border-left: 1px solid var(--sp-line);
+    gap: 0.9rem;
+  }
+
+  .sp--coastal .sp-inv__rowslabel {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .sp--coastal .sp-inv__rows {
+    grid-column: 2;
+    grid-row: 2 / -1;
+  }
+
+  .sp--coastal .sp-inv__totals {
+    grid-row: 3;
+    margin-top: 0.4rem;
+  }
+}
+
+.sp--coastal .sp-inv__card {
+  background: #fffdfa;
+}
+
+.sp--coastal .sp-inv__card--monthly {
+  background: linear-gradient(160deg, rgb(23 144 196 / 0.1), rgb(255 253 250 / 0) 55%), #fffdfa;
+}
+
+.sp--coastal .sp-inv__points { font-size: 1.1rem; }
+
+/* ---- The service sketches: the mock screens a size up, so their labels can be read */
+
+.sp--coastal .sp-vis__stage {
+  font-size: clamp(0.8rem, 1.32vw, 1.16rem);
+}
+
+@media (max-width: 640px) {
+  .sp--coastal .sp-vis__stage {
+    font-size: 0.88rem;
+  }
+
+  .sp--coastal .sp-site__tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sp--coastal .sp-post__top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45em;
+  }
+
+  .sp--coastal .sp-site__tiles span {
+    font-size: 0.86em;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
 }

@@ -273,6 +273,7 @@ function Services({ story, clientName }: { story: StoryData; clientName: string 
                     <p className="sp-svc__step">
                       <em>{i + 1}</em>
                       <span>{s.tag}</span>
+                      {s.price && <b className="sp-svc__price">{s.price}</b>}
                     </p>
                     <h3 className="sp-h3">{s.name}</h3>
                     <p className="sp-svc__one">{s.one_liner}</p>
@@ -550,6 +551,16 @@ function Investment({ story }: { story: StoryData }) {
             <span>one time</span>
           </p>
           <p className="sp-inv__note">{inv.one_time.note}</p>
+          {inv.one_time.points && inv.one_time.points.length > 0 && (
+            <ul className="sp-inv__points">
+              {inv.one_time.points.map((p, i) => (
+                <li key={i}>
+                  <i className="bi-check2" aria-hidden />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          )}
         </Reveal>
 
         <Reveal className="sp-inv__card sp-inv__card--monthly" delay={0.12}>
@@ -563,6 +574,7 @@ function Investment({ story }: { story: StoryData }) {
             <b>{inv.monthly.price}</b>
             <span>a month</span>
           </p>
+          {inv.monthly.rows_label && <p className="sp-inv__rowslabel">{inv.monthly.rows_label}</p>}
           <ul className="sp-inv__rows">
             {inv.monthly.rows.map((r, i) => (
               <li key={i}>
@@ -574,6 +586,16 @@ function Investment({ story }: { story: StoryData }) {
               </li>
             ))}
           </ul>
+          {inv.monthly.totals && inv.monthly.totals.length > 0 && (
+            <dl className="sp-inv__totals">
+              {inv.monthly.totals.map((t, i) => (
+                <div key={i} className={t.tone ? `sp-inv__total--${t.tone}` : undefined}>
+                  <dt>{t.label}</dt>
+                  <dd>{t.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </Reveal>
       </div>
 

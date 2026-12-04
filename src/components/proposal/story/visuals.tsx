@@ -72,6 +72,10 @@ function WebsiteVisual({ clientName, copy }: { clientName: string; copy?: StoryV
           </div>
           <div className="sp-browser__body">
             <div className="sp-site__nav">
+              {copy?.logo && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="sp-site__logo" src={copy.logo} alt="" />
+              )}
               {nav.map((n) => (
                 <b key={n}>{n}</b>
               ))}
@@ -102,6 +106,10 @@ function WebsiteVisual({ clientName, copy }: { clientName: string; copy?: StoryV
       <div className="sp-vis__side sp-vis__side--site">
         <div className="sp-phone sp-pop" style={d(0.3)}>
           <div className="sp-phone__notch" />
+          {copy?.logo && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="sp-site__logo sp-site__logo--phone" src={copy.logo} alt="" />
+          )}
           <p>
             <span className="sp-site__h1">{line1}</span>
             <span className="sp-site__h2">{line2}</span>

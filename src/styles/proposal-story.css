@@ -3050,3 +3050,109 @@
     transform: none !important;
   }
 }
+
+/* Optional pieces: client mark, service price, itemized plan */
+
+.sp-site__logo {
+  width: 3em;
+  height: 3em;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px -4px rgb(var(--sp-shade) / calc(1.2 * var(--sp-shade-k)));
+}
+
+.sp-site__logo--phone {
+  width: 3.6em;
+  height: 3.6em;
+  margin: 0 auto;
+}
+
+.sp-svc__step:has(.sp-svc__price) {
+  flex-wrap: wrap;
+}
+
+.sp-svc__price {
+  margin-left: auto;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--sp-text);
+  background: var(--sp-inner);
+  border: 1px solid rgb(var(--sp-you-rgb) / 0.4);
+  border-radius: 999px;
+  padding: 0.3rem 0.95rem;
+  white-space: nowrap;
+}
+
+.sp-inv__points {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 1.15rem 0 0;
+  border-top: 1px solid var(--sp-line);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.sp-inv__points li {
+  display: flex;
+  gap: 0.6rem;
+  line-height: 1.4;
+}
+
+.sp-inv__points i {
+  color: var(--sp-you);
+  line-height: 1.4;
+}
+
+.sp-inv__rowslabel {
+  color: var(--sp-soft);
+  font-weight: 600;
+  margin-bottom: 0.4rem !important;
+}
+
+.sp-inv__totals {
+  margin: 0;
+  padding-top: 0.9rem;
+  border-top: 2px solid rgb(var(--sp-fg) / 0.5);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.sp-inv__totals > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.sp-inv__totals dt,
+.sp-inv__totals dd {
+  margin: 0;
+}
+
+.sp-inv__totals dd {
+  font-family: var(--display);
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.sp-inv__total--strike dd {
+  text-decoration: line-through;
+  color: var(--sp-soft);
+}
+
+.sp-inv__total--total {
+  font-weight: 700;
+}
+
+.sp-inv__total--total dd {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.sp-inv__total--save {
+  color: var(--sp-you);
+  font-weight: 700;
+}
