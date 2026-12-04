@@ -2,14 +2,17 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import Image from "next/image";
-import { Space_Grotesk } from "next/font/google";
+import { Playfair_Display, Space_Grotesk } from "next/font/google";
 import { LazyMotion, domAnimation, m, useScroll, useReducedMotion } from "motion/react";
 import type { ProposalData, StoryData } from "@/lib/types";
 import { CountUp, Reveal, SplitWords, Stagger, Stripes, useInViewClass } from "./primitives";
 import ServiceVisual from "./visuals";
 import "@/styles/proposal-story.css";
+import "@/styles/proposal-story-coastal.css";
 
 const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
+// Theme fonts. Not preloaded, so a proposal on the default look never downloads them.
+const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", display: "swap", preload: false });
 
 /** Smooth wheel scrolling on desktop. Skipped on touch and for reduced motion. */
 function useSmoothScroll() {
@@ -143,10 +146,18 @@ function Intro({ story, clientName }: { story: StoryData; clientName: string }) 
               <p className="sp-intro__sub">{story.sub}</p>
             </Reveal>
           </div>
-          {story.client_logo && (
-            <Reveal delay={0.2} className="sp-intro__logo">
-              <Image src={story.client_logo} alt={clientName} width={601} height={306} priority />
+          {story.client_logos && story.client_logos.length > 0 ? (
+            <Reveal delay={0.2} className="sp-intro__badges">
+              {story.client_logos.map((l) => (
+                <Image key={l.src} src={l.src} alt={l.alt} width={640} height={640} priority />
+              ))}
             </Reveal>
+          ) : (
+            story.client_logo && (
+              <Reveal delay={0.2} className="sp-intro__logo">
+                <Image src={story.client_logo} alt={clientName} width={601} height={306} priority />
+              </Reveal>
+            )
           )}
         </div>
       </div>
@@ -197,7 +208,7 @@ function Facts({ story }: { story: StoryData }) {
                 <i className={f.icon || "bi-bar-chart"} />
               </span>
               <p className="sp-factcard__n">
-                <CountUp value={f.value} prefix={f.prefix} suffix={f.suffix} />
+                <CountUp value={f.value} prefix={f.prefix} suffix={f.suffix} decimals={f.decimals} />
               </p>
               <h3>{f.label}</h3>
               <p className="sp-factcard__body">{f.body}</p>
@@ -254,7 +265,7 @@ function Services({ story, clientName }: { story: StoryData; clientName: string 
         <section key={i} id={`svc-${s.visual}`} className="sp-sec sp-sec--tight sp-svc">
           <div className="sp-wrap">
             <article className="sp-card">
-              <ServiceVisual visual={s.visual} clientName={clientName} />
+              <ServiceVisual visual={s.visual} clientName={clientName} copy={story.visuals} />
 
               <div className="sp-svc__grid">
                 <div className="sp-svc__lead">
@@ -312,6 +323,7 @@ const LOOP_ICONS = ["bi-search", "bi-eye-fill", "bi-telephone-inbound-fill", "bi
 
 function Loop({ story }: { story: StoryData }) {
   const n = story.loop.steps.length;
+  const icons = story.loop.icons && story.loop.icons.length > 0 ? story.loop.icons : LOOP_ICONS;
   return (
     <Section heading={story.loop.heading} lede={story.loop.body}>
       <Reveal delay={0.2}>
@@ -323,7 +335,7 @@ function Loop({ story }: { story: StoryData }) {
             {story.loop.steps.map((s, i) => (
               <li key={i} style={{ "--i": i } as CSSProperties}>
                 <span className="sp-loop__disc" aria-hidden>
-                  <i className={LOOP_ICONS[i % LOOP_ICONS.length]} />
+                  <i className={icons[i % icons.length]} />
                 </span>
                 <div className="sp-loop__card">
                   <em>{i + 1}</em>
@@ -337,7 +349,8 @@ function Loop({ story }: { story: StoryData }) {
               <path d="M 960 4 C 960 74, 40 74, 40 4" />
             </svg>
             <p>
-              <i className="bi-arrow-repeat" aria-hidden /> Then it goes around again, a little stronger each time.
+              <i className="bi-arrow-repeat" aria-hidden />{" "}
+              {story.loop.back ?? "Then it goes around again, a little stronger each time."}
             </p>
           </div>
         </div>
@@ -476,6 +489,11 @@ function Investment({ story }: { story: StoryData }) {
   const [job, setJob] = useState(inv.calc.default_job);
   const total = inv.calc.monthly_total + inv.calc.ad_budget;
   const jobs = Math.max(1, Math.ceil(total / job));
+  const min = inv.calc.min ?? 300;
+  const max = inv.calc.max ?? 6000;
+  const step = inv.calc.step ?? 100;
+  const unit = inv.calc.unit ?? "job";
+  const units = inv.calc.units ?? "jobs";
 
   return (
     <Section id="investment" heading={inv.heading} lede={inv.sub}>
@@ -523,7 +541,7 @@ function Investment({ story }: { story: StoryData }) {
       <Reveal>
         <div className="sp-inv__ads">
           <span className="sp-ico" aria-hidden>
-            <i className="bi-megaphone" />
+            <i className={inv.ad_budget.icon ?? "bi-megaphone"} />
           </span>
           <div>
             <b>{inv.ad_budget.label}</b>
@@ -540,27 +558,29 @@ function Investment({ story }: { story: StoryData }) {
       <Reveal>
         <div className="sp-calc">
           <h3 className="sp-h3">
-            <i className="bi-calculator" aria-hidden /> How many jobs does it take to cover this?
+            <i className="bi-calculator" aria-hidden /> {inv.calc.question ?? "How many jobs does it take to cover this?"}
           </h3>
           <label htmlFor="sp-job">
-            Slide to your average job: <b>{money(job)}</b>
+            {inv.calc.slider_label ?? "Slide to your average job"}: <b>{money(job)}</b>
           </label>
           <input
             id="sp-job"
             type="range"
-            min={300}
-            max={6000}
-            step={100}
+            min={min}
+            max={max}
+            step={step}
             value={job}
             onChange={(e) => setJob(Number(e.target.value))}
-            style={{ "--fill": `${((job - 300) / 5700) * 100}%` } as CSSProperties}
+            style={{ "--fill": `${((job - min) / (max - min)) * 100}%` } as CSSProperties}
           />
           <div className="sp-calc__out" aria-live="polite">
             <b>{jobs}</b>
             <p>
-              {jobs === 1 ? "job" : "jobs"} a month covers the whole plan
+              {jobs === 1 ? unit : units} {inv.calc.out_label ?? "a month covers the whole plan"}
               <small>
-                {money(inv.calc.monthly_total)} plan + {money(inv.calc.ad_budget)} ad budget = {money(total)} a month
+                {inv.calc.ad_budget > 0
+                  ? `${money(inv.calc.monthly_total)} plan + ${money(inv.calc.ad_budget)} ad budget = ${money(total)} a month`
+                  : `${money(total)} a month`}
               </small>
             </p>
           </div>
@@ -631,7 +651,7 @@ function Close({ story }: { story: StoryData }) {
           ))}
           <p className="sp-note__sig">Nathaniel Curran, L3ad Solutions</p>
           <div className="sp-cta">
-            <a className="sp-btn" href={`mailto:${story.cta.email}?subject=${encodeURIComponent("Wire Link proposal")}`}>
+            <a className="sp-btn" href={`mailto:${story.cta.email}?subject=${encodeURIComponent(story.cta.subject ?? "Wire Link proposal")}`}>
               <i className="bi-envelope-fill" aria-hidden /> {story.cta.label}
             </a>
             <a className="sp-btn sp-btn--ghost" href={`sms:${story.cta.phone}`}>
@@ -651,7 +671,11 @@ export default function StoryProposal({ data, clientName }: { data: ProposalData
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <div className={`sp ${grotesk.variable}`}>
+      <div
+        className={`sp ${grotesk.variable} ${
+          story.theme ? `sp--${story.theme} ${playfair.variable}` : ""
+        }`}
+      >
         <div className="sp-bg" aria-hidden>
           <i className="sp-bg__glow sp-bg__glow--a" />
           <i className="sp-bg__glow sp-bg__glow--b" />

@@ -101,11 +101,13 @@ export function CountUp({
   prefix = "",
   suffix = "",
   duration = 1.6,
+  decimals = 0,
 }: {
   value: number;
   prefix?: string;
   suffix?: string;
   duration?: number;
+  decimals?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
@@ -120,15 +122,15 @@ export function CountUp({
     const controls = animate(0, value, {
       duration,
       ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v) => setN(Math.round(v)),
+      onUpdate: (v) => setN(Number(v.toFixed(decimals))),
     });
     return () => controls.stop();
-  }, [inView, reduce, value, duration]);
+  }, [inView, reduce, value, duration, decimals]);
 
   return (
     <span ref={ref} className="sp-num">
       {prefix}
-      {n.toLocaleString("en-US")}
+      {n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
       {suffix}
     </span>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
-import type { StoryVisual } from "@/lib/types";
+import type { StoryVisual, StoryVisualCopy } from "@/lib/types";
 import { useInViewClass } from "./primitives";
 
 /**
@@ -36,9 +36,30 @@ function Stars({ at = 0.5 }: { at?: number }) {
   );
 }
 
-function WebsiteVisual({ clientName }: { clientName: string }) {
+const SITE_NAV = ["Services", "Pre-Wire Packages", "About", "FAQ"];
+const SITE_TILES = [
+  { icon: "bi-camera-video", label: "Cameras" },
+  { icon: "bi-speaker", label: "Audio / Video" },
+  { icon: "bi-house-gear", label: "Pre-Wiring" },
+  { icon: "bi-wifi", label: "Networking" },
+];
+const SITE_BADGES = [
+  { icon: "bi-file-earmark-arrow-up", label: "Blueprint upload" },
+  { icon: "bi-key", label: "Yours to keep" },
+];
+
+function WebsiteVisual({ clientName, copy }: { clientName: string; copy?: StoryVisualCopy["website"] }) {
+  const nav = copy?.nav ?? SITE_NAV;
+  const cta = copy?.cta ?? "Request a Quote";
+  const line1 = copy?.line1 ?? "Built to connect.";
+  const line2 = copy?.line2 ?? "Made to last.";
+  const tiles = copy?.tiles ?? SITE_TILES;
+  const badges = copy?.badges ?? SITE_BADGES;
   return (
-    <Frame kind="website" caption="A sketch of the direction, in your colors. The real preview lands Monday.">
+    <Frame
+      kind="website"
+      caption={copy?.caption ?? "A sketch of the direction, in your colors. The real preview lands Monday."}
+    >
       <div className="sp-vis__main">
         <div className="sp-browser sp-pop" style={d(0)}>
           <div className="sp-browser__bar">
@@ -46,20 +67,19 @@ function WebsiteVisual({ clientName }: { clientName: string }) {
             <span />
             <span />
             <em>
-              <i className="bi-lock-fill" aria-hidden /> {clientName}
+              <i className="bi-lock-fill" aria-hidden /> {copy?.name ?? clientName}
             </em>
           </div>
           <div className="sp-browser__body">
             <div className="sp-site__nav">
-              <b>Services</b>
-              <b>Pre-Wire Packages</b>
-              <b>About</b>
-              <b>FAQ</b>
-              <strong>Request a Quote</strong>
+              {nav.map((n) => (
+                <b key={n}>{n}</b>
+              ))}
+              <strong>{cta}</strong>
             </div>
             <p className="sp-site__h">
-              <span className="sp-site__h1">Built to connect.</span>
-              <span className="sp-site__h2">Made to last.</span>
+              <span className="sp-site__h1">{line1}</span>
+              <span className="sp-site__h2">{line2}</span>
             </p>
             <div className="sp-site__stripes">
               <i />
@@ -68,22 +88,12 @@ function WebsiteVisual({ clientName }: { clientName: string }) {
               <i />
             </div>
             <div className="sp-site__tiles">
-              <span>
-                <i className="bi-camera-video" aria-hidden />
-                Cameras
-              </span>
-              <span>
-                <i className="bi-speaker" aria-hidden />
-                Audio / Video
-              </span>
-              <span>
-                <i className="bi-house-gear" aria-hidden />
-                Pre-Wiring
-              </span>
-              <span>
-                <i className="bi-wifi" aria-hidden />
-                Networking
-              </span>
+              {tiles.map((t) => (
+                <span key={t.label}>
+                  <i className={t.icon} aria-hidden />
+                  {t.label}
+                </span>
+              ))}
             </div>
           </div>
         </div>
@@ -93,10 +103,10 @@ function WebsiteVisual({ clientName }: { clientName: string }) {
         <div className="sp-phone sp-pop" style={d(0.3)}>
           <div className="sp-phone__notch" />
           <p>
-            <span className="sp-site__h1">Built to connect.</span>
-            <span className="sp-site__h2">Made to last.</span>
+            <span className="sp-site__h1">{line1}</span>
+            <span className="sp-site__h2">{line2}</span>
           </p>
-          <div className="sp-phone__btn">Request a Quote</div>
+          <div className="sp-phone__btn">{cta}</div>
           <div className="sp-phone__btn sp-phone__btn--ghost">
             <i className="bi-telephone-fill" aria-hidden /> Tap to call
           </div>
@@ -108,25 +118,33 @@ function WebsiteVisual({ clientName }: { clientName: string }) {
               <circle cx="32" cy="32" r="27" className="sp-speed__arc" />
             </svg>
             <b>90+</b>
-            <small>phone speed target</small>
+            <small>{copy?.speed_label ?? "phone speed target"}</small>
           </div>
-          <div className="sp-badge sp-pop" style={d(0.7)}>
-            <i className="bi-file-earmark-arrow-up" aria-hidden />
-            Blueprint upload
-          </div>
-          <div className="sp-badge sp-pop" style={d(0.85)}>
-            <i className="bi-key" aria-hidden />
-            Yours to keep
-          </div>
+          {badges.map((b, i) => (
+            <div key={b.label} className="sp-badge sp-pop" style={d(0.7 + i * 0.15)}>
+              <i className={b.icon} aria-hidden />
+              {b.label}
+            </div>
+          ))}
         </div>
       </div>
     </Frame>
   );
 }
 
-function ProfileVisual({ clientName }: { clientName: string }) {
+const PROFILE_STATS = [
+  { icon: "bi-telephone-inbound", label: "Calls" },
+  { icon: "bi-signpost-split", label: "Directions" },
+  { icon: "bi-cursor", label: "Website taps" },
+];
+
+function ProfileVisual({ clientName, copy }: { clientName: string; copy?: StoryVisualCopy["profile"] }) {
+  const stats = copy?.stats ?? PROFILE_STATS;
   return (
-    <Frame kind="profile" caption="Illustration. The stars and reviews will be the ones your clients leave.">
+    <Frame
+      kind="profile"
+      caption={copy?.caption ?? "Illustration. The stars and reviews will be the ones your clients leave."}
+    >
       <div className="sp-map" aria-hidden>
         <i className="sp-map__road sp-map__road--a" />
         <i className="sp-map__road sp-map__road--b" />
@@ -138,10 +156,10 @@ function ProfileVisual({ clientName }: { clientName: string }) {
       </div>
       <div className="sp-vis__main">
         <div className="sp-gcard sp-pop" style={d(0.2)}>
-          <b>{clientName}</b>
+          <b>{copy?.name ?? clientName}</b>
           <div className="sp-gcard__row">
             <Stars at={0.7} />
-            <small>Low voltage contractor, Cocoa FL</small>
+            <small>{copy?.subtitle ?? "Low voltage contractor, Cocoa FL"}</small>
           </div>
           <div className="sp-gcard__actions">
             <span>
@@ -155,15 +173,11 @@ function ProfileVisual({ clientName }: { clientName: string }) {
             </span>
           </div>
           <div className="sp-gcard__stats">
-            <span>
-              <i className="bi-telephone-inbound" aria-hidden /> Calls
-            </span>
-            <span>
-              <i className="bi-signpost-split" aria-hidden /> Directions
-            </span>
-            <span>
-              <i className="bi-cursor" aria-hidden /> Website taps
-            </span>
+            {stats.map((st) => (
+              <span key={st.label}>
+                <i className={st.icon} aria-hidden /> {st.label}
+              </span>
+            ))}
           </div>
         </div>
       </div>
@@ -188,12 +202,19 @@ function ProfileVisual({ clientName }: { clientName: string }) {
   );
 }
 
-function AdsVisual({ clientName }: { clientName: string }) {
+const AD_CHIPS = [
+  { icon: "bi-cash-coin", label: "You pay per lead, not per click" },
+  { icon: "bi-sliders", label: "You set the budget" },
+  { icon: "bi-clock", label: "Runs only when you can answer" },
+];
+
+function AdsVisual({ clientName, copy }: { clientName: string; copy?: StoryVisualCopy["ads"] }) {
+  const chips = copy?.chips ?? AD_CHIPS;
   return (
-    <Frame kind="ads" caption="Illustration of a Local Services Ad. Google decides the final look.">
+    <Frame kind="ads" caption={copy?.caption ?? "Illustration of a Local Services Ad. Google decides the final look."}>
       <div className="sp-search sp-pop" style={d(0)}>
         <i className="bi-search" />
-        <span className="sp-typed">security camera installation near me</span>
+        <span className="sp-typed">{copy?.query ?? "security camera installation near me"}</span>
       </div>
       <div className="sp-adrow">
         <div className="sp-ad sp-pop" style={d(2)}>
@@ -202,13 +223,13 @@ function AdsVisual({ clientName }: { clientName: string }) {
               <i className="bi-patch-check-fill" />
             </span>
             <div>
-              <b>{clientName}</b>
-              <small>Checked by Google: license, insurance, owner</small>
+              <b>{copy?.name ?? clientName}</b>
+              <small>{copy?.checked ?? "Checked by Google: license, insurance, owner"}</small>
             </div>
           </div>
           <div className="sp-ad__row">
             <Stars at={2.4} />
-            <small>Cocoa, Rockledge, Merritt Island, Viera</small>
+            <small>{copy?.areas ?? "Cocoa, Rockledge, Merritt Island, Viera"}</small>
           </div>
           <div className="sp-ad__call">
             <span className="sp-ad__pulse" />
@@ -228,27 +249,26 @@ function AdsVisual({ clientName }: { clientName: string }) {
         </div>
       </div>
       <div className="sp-chiprow">
-        <span className="sp-chip sp-pop" style={d(2.6)}>
-          <i className="bi-cash-coin" aria-hidden /> You pay per lead, not per click
-        </span>
-        <span className="sp-chip sp-chip--plain sp-pop" style={d(2.75)}>
-          <i className="bi-sliders" aria-hidden /> You set the budget
-        </span>
-        <span className="sp-chip sp-chip--plain sp-pop" style={d(2.9)}>
-          <i className="bi-clock" aria-hidden /> Runs only when you can answer
-        </span>
+        {chips.map((c, i) => (
+          <span key={c.label} className={`sp-chip ${i > 0 ? "sp-chip--plain" : ""} sp-pop`} style={d(2.6 + i * 0.15)}>
+            <i className={c.icon} aria-hidden /> {c.label}
+          </span>
+        ))}
       </div>
     </Frame>
   );
 }
 
-function SeoVisual({ clientName }: { clientName: string }) {
+function SeoVisual({ clientName, copy }: { clientName: string; copy?: StoryVisualCopy["seo"] }) {
   return (
-    <Frame kind="seo" caption="Illustration of the goal. Rankings are earned over months, and I report them monthly.">
+    <Frame
+      kind="seo"
+      caption={copy?.caption ?? "Illustration of the goal. Rankings are earned over months, and I report them monthly."}
+    >
       <div className="sp-vis__main">
         <div className="sp-search sp-pop" style={d(0)}>
           <i className="bi-search" />
-          <span>home theater installation</span>
+          <span>{copy?.query ?? "home theater installation"}</span>
         </div>
         <ol className="sp-serp sp-pop" style={d(0.2)}>
           {[0, 1, 2].map((i) => (
@@ -269,8 +289,8 @@ function SeoVisual({ clientName }: { clientName: string }) {
               <span>2</span>
             </em>
             <span>
-              <b>{clientName}: Home Theater Installation</b>
-              <small>Real projects, package prices, licensed and insured</small>
+              <b>{copy?.title ?? `${clientName}: Home Theater Installation`}</b>
+              <small>{copy?.sub ?? "Real projects, package prices, licensed and insured"}</small>
             </span>
           </li>
         </ol>
@@ -301,12 +321,16 @@ function SeoVisual({ clientName }: { clientName: string }) {
   );
 }
 
-function AiVisual({ clientName }: { clientName: string }) {
+function AiVisual({ clientName, copy }: { clientName: string; copy?: StoryVisualCopy["ai"] }) {
+  const engines = copy?.engines ?? ["ChatGPT", "Gemini", "Grok", "Claude"];
   return (
-    <Frame kind="ai" caption="Illustration of the goal. Nobody controls an AI answer, so I measure it monthly.">
+    <Frame
+      kind="ai"
+      caption={copy?.caption ?? "Illustration of the goal. Nobody controls an AI answer, so I measure it monthly."}
+    >
       <div className="sp-vis__main">
         <div className="sp-chat sp-chat--q sp-pop" style={d(0)}>
-          Who installs security cameras near Cocoa, FL?
+          {copy?.question ?? "Who installs security cameras near Cocoa, FL?"}
         </div>
         <div className="sp-chat sp-chat--dots sp-pop" style={d(0.5)} aria-hidden>
           <i />
@@ -315,11 +339,11 @@ function AiVisual({ clientName }: { clientName: string }) {
         </div>
         <div className="sp-chat sp-chat--a sp-pop" style={d(2.4)}>
           <p>
-            <i className="bi-stars" aria-hidden /> A few licensed options in the area:
+            <i className="bi-stars" aria-hidden /> {copy?.lead ?? "A few licensed options in the area:"}
           </p>
           <p className="sp-chat__you">
-            <i className="bi-check-circle-fill" /> <b>{clientName}</b>, a low voltage contractor in Cocoa with published
-            package pricing
+            <i className="bi-check-circle-fill" /> <b>{copy?.name ?? clientName}</b>
+            {copy?.you ?? ", a low voltage contractor in Cocoa with published package pricing"}
           </p>
           <i className="sp-skel" style={{ width: "84%" }} />
           <i className="sp-skel" style={{ width: "66%" }} />
@@ -330,7 +354,7 @@ function AiVisual({ clientName }: { clientName: string }) {
           <p>
             <i className="bi-clipboard-check" aria-hidden /> Monthly check: are you named?
           </p>
-          {["ChatGPT", "Gemini", "Grok", "Claude"].map((e, i) => (
+          {engines.map((e, i) => (
             <div key={e} className="sp-engine">
               <span>{e}</span>
               <i className="bi-check-circle-fill" style={{ animationDelay: `${3.3 + i * 0.25}s` }} />
@@ -342,17 +366,103 @@ function AiVisual({ clientName }: { clientName: string }) {
   );
 }
 
-export default function ServiceVisual({ visual, clientName }: { visual: StoryVisual; clientName: string }) {
+const SOCIAL_WEEK = [
+  { day: "Mon", label: "Photo", icon: "bi-image" },
+  { day: "Wed", label: "Short video", icon: "bi-play-btn" },
+  { day: "Fri", label: "Review", icon: "bi-chat-quote" },
+];
+const SOCIAL_CHIPS = [
+  { icon: "bi-check2-circle", label: "You approve before it posts" },
+  { icon: "bi-camera", label: "Your own photos" },
+];
+
+function SocialVisual({ clientName, copy }: { clientName: string; copy?: StoryVisualCopy["social"] }) {
+  const pages = copy?.pages ?? [
+    { name: clientName, handle: "Facebook and Instagram", post: "This week's finished job", tag: "Photo" },
+  ];
+  const week = copy?.week ?? SOCIAL_WEEK;
+  const chips = copy?.chips ?? SOCIAL_CHIPS;
+  return (
+    <Frame kind="social" caption={copy?.caption ?? "Illustration. The posts will be your own photos and your own words."}>
+      <div className="sp-vis__main sp-posts">
+        {pages.map((p, i) => (
+          <div key={p.name} className="sp-post sp-pop" style={d(i * 0.35)}>
+            <div className="sp-post__top">
+              {p.logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={p.logo} alt="" className="sp-post__logo" />
+              ) : (
+                <span className="sp-post__logo sp-post__logo--blank" aria-hidden>
+                  <i className="bi-person-fill" />
+                </span>
+              )}
+              <div>
+                <b>{p.name}</b>
+                <small>{p.handle}</small>
+              </div>
+            </div>
+            <div className={`sp-post__img sp-post__img--${i % 2}`} aria-hidden>
+              <span>{p.tag}</span>
+            </div>
+            <p className="sp-post__text">{p.post}</p>
+            <div className="sp-post__row" aria-hidden>
+              <span className="sp-post__heart">
+                <i className="bi-heart-fill" style={{ animationDelay: `${1.2 + i * 0.4}s` }} />
+              </span>
+              <i className="bi-chat" />
+              <i className="bi-send" />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="sp-vis__side">
+        <div className="sp-week sp-pop" style={d(0.9)}>
+          <p>
+            <i className="bi-calendar3" aria-hidden /> A normal week, per brand
+          </p>
+          {week.map((w, i) => (
+            <div key={w.day} className="sp-week__row">
+              <em>{w.day}</em>
+              <span>
+                <i className={w.icon} aria-hidden /> {w.label}
+              </span>
+              <i className="bi-check-circle-fill sp-week__ok" style={{ animationDelay: `${1.5 + i * 0.25}s` }} />
+            </div>
+          ))}
+        </div>
+        <div className="sp-chiprow sp-chiprow--stack">
+          {chips.map((c, i) => (
+            <span key={c.label} className={`sp-chip ${i > 0 ? "sp-chip--plain" : ""} sp-pop`} style={d(2.2 + i * 0.15)}>
+              <i className={c.icon} aria-hidden /> {c.label}
+            </span>
+          ))}
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+export default function ServiceVisual({
+  visual,
+  clientName,
+  copy,
+}: {
+  visual: StoryVisual;
+  clientName: string;
+  copy?: StoryVisualCopy;
+}) {
   switch (visual) {
     case "website":
-      return <WebsiteVisual clientName={clientName} />;
+      return <WebsiteVisual clientName={clientName} copy={copy?.website} />;
     case "profile":
-      return <ProfileVisual clientName={clientName} />;
+      return <ProfileVisual clientName={clientName} copy={copy?.profile} />;
     case "ads":
-      return <AdsVisual clientName={clientName} />;
+      return <AdsVisual clientName={clientName} copy={copy?.ads} />;
     case "seo":
-      return <SeoVisual clientName={clientName} />;
+      return <SeoVisual clientName={clientName} copy={copy?.seo} />;
     case "ai":
-      return <AiVisual clientName={clientName} />;
+      return <AiVisual clientName={clientName} copy={copy?.ai} />;
+    case "social":
+      return <SocialVisual clientName={clientName} copy={copy?.social} />;
   }
 }

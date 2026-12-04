@@ -1,0 +1,392 @@
+/* ============================================================================
+   STORY PROPOSAL, COASTAL THEME
+   Built from the Ridge & Drift Retreats badge: a cream ground, navy type, teal
+   water, a gold sun line and copper ridges. Applied when a proposal's story
+   block sets `theme: "coastal"`. Everything here is scoped to .sp--coastal, so
+   a proposal without the theme is untouched.
+   ============================================================================ */
+
+.sp--coastal {
+  --sp-bg: #f7f1e6;
+  --sp-card: rgba(255, 253, 249, 0.93);
+  --sp-inner: rgba(12, 36, 68, 0.035);
+  --sp-line: rgba(12, 36, 68, 0.14);
+  --sp-text: #0c2444;
+  --sp-text-rgb: 12 36 68;
+  --sp-mute: rgba(12, 36, 68, 0.8);
+  --sp-soft: rgba(12, 36, 68, 0.62);
+  --sp-you: #0b7175;
+  --sp-you-rgb: 11 113 117;
+  --sp-teal: #94521f;
+  --sp-teal-rgb: 176 108 44;
+  --c1: #0c2444;
+  --c2: #11898c;
+  --c3: #c98f12;
+  --c4: #94521f;
+  --c1-rgb: 28 111 181;
+  --c3-rgb: 11 113 117;
+  --sp-fg: 12 36 68;
+  --sp-shade: 12 36 68;
+  --sp-shade-k: 0.3;
+  --sp-on: #fffaf0;
+  --sp-stage: #f3ead9;
+  --sp-device: #fffdf9;
+  --sp-device-bar: #ece2d0;
+  --sp-panel: #fffdf9;
+  --sp-search: #fffdf9;
+  --sp-row: #fffdf9;
+  --sp-row-you: #e2f1ef;
+  --sp-chat-q: #e9dfcc;
+  --sp-disc: #fffdf9;
+  --sp-back: #fffdf9;
+  --sp-star: #e3a008;
+  --sp-check: #17874b;
+  --sp-foot: #0a1f3b;
+  --sp-gold: #c98f12;
+  --display: var(--font-playfair), Georgia, "Times New Roman", serif;
+}
+
+.sp--coastal h1,
+.sp--coastal h2,
+.sp--coastal h3,
+.sp--coastal h4 {
+  letter-spacing: -0.01em;
+}
+
+/* ---- Page ground: warm paper, a teal tide low on the left, a gold sun high on the right */
+
+.sp--coastal .sp-bg__glow--a {
+  background: radial-gradient(circle, rgb(17 137 140 / 0.3), transparent 62%);
+}
+
+.sp--coastal .sp-bg__glow--b {
+  background: radial-gradient(circle, rgb(201 143 18 / 0.3), transparent 62%);
+}
+
+.sp--coastal .sp-bg__grid {
+  background-image: radial-gradient(circle, rgb(12 36 68 / 0.13) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+  background-position: 14px 14px;
+}
+
+.sp--coastal .sp-bg__grain {
+  mix-blend-mode: multiply;
+  opacity: 0.16;
+}
+
+.sp--coastal .sp-card {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 1px 0 rgb(12 36 68 / 0.04),
+    0 34px 70px -42px rgb(12 36 68 / 0.42);
+}
+
+/* ---- The title screen stays L3ad's own, on the badge's navy, with the tide coming in below */
+
+.sp--coastal .sp-title {
+  --sp-card: rgba(255, 255, 255, 0.05);
+  --sp-line: rgba(255, 255, 255, 0.16);
+  --sp-text: #fbf6ec;
+  --sp-mute: rgba(251, 246, 236, 0.78);
+  --sp-soft: rgba(251, 246, 236, 0.6);
+  --sp-teal: #6fd3cc;
+  --sp-shade-k: 1;
+  color: var(--sp-text);
+  background:
+    radial-gradient(70% 55% at 80% 8%, rgb(201 143 18 / 0.2), transparent 70%),
+    radial-gradient(65% 60% at 10% 100%, rgb(17 137 140 / 0.42), transparent 72%),
+    linear-gradient(180deg, #081a33, #0c2444 55%, #0f3257);
+  padding-bottom: 7.5rem;
+  overflow: hidden;
+}
+
+.sp--coastal .sp-title__card::before,
+.sp--coastal .sp-title__card::after,
+.sp--coastal .sp-title__bar {
+  background: linear-gradient(90deg, #6fd3cc, #c98f12);
+}
+
+.sp--coastal .sp-title::before,
+.sp--coastal .sp-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 92px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: 1440px 92px;
+  pointer-events: none;
+}
+
+.sp--coastal .sp-title::before {
+  opacity: 0.55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='92' viewBox='0 0 1440 92' preserveAspectRatio='none'%3E%3Cpath d='M0 44C240 8 480 8 720 44S1200 80 1440 44V92H0z' fill='%2311898c'/%3E%3C/svg%3E");
+  animation: sp-tide 26s linear infinite;
+}
+
+.sp--coastal .sp-title::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='92' viewBox='0 0 1440 92' preserveAspectRatio='none'%3E%3Cpath d='M0 64C240 40 480 40 720 64S1200 88 1440 64V92H0z' fill='%23f7f1e6'/%3E%3C/svg%3E");
+  animation: sp-tide 38s linear infinite reverse;
+}
+
+@keyframes sp-tide {
+  to { background-position: 1440px 100%; }
+}
+
+.sp--coastal .sp-cue {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---- The wave mark replaces the four cable stripes */
+
+.sp--coastal .sp-stripes,
+.sp--coastal .sp-intro__stripes,
+.sp--coastal .sp-site__stripes {
+  display: block;
+  height: 14px;
+  width: 132px;
+  background: linear-gradient(90deg, #11898c, #1c6fb5 60%, #c98f12);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='14' viewBox='0 0 44 14'%3E%3Cpath d='M0 7C5.5 1.5 16.5 1.5 22 7S38.5 12.5 44 7' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") left center / 44px 14px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='14' viewBox='0 0 44 14'%3E%3Cpath d='M0 7C5.5 1.5 16.5 1.5 22 7S38.5 12.5 44 7' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") left center / 44px 14px repeat-x;
+  clip-path: inset(0 100% 0 0);
+}
+
+.sp--coastal .sp-intro__stripes {
+  width: min(264px, 70%);
+  height: 18px;
+  -webkit-mask-size: 56px 18px;
+  mask-size: 56px 18px;
+}
+
+.sp--coastal .sp-site__stripes {
+  width: 6.6em;
+  height: 0.75em;
+  -webkit-mask-size: 2.2em 0.75em;
+  mask-size: 2.2em 0.75em;
+}
+
+.sp--coastal .sp-stripes i,
+.sp--coastal .sp-intro__stripes i,
+.sp--coastal .sp-site__stripes i {
+  display: none;
+}
+
+.sp--coastal .sp-stripes.is-in,
+.sp--coastal .sp-intro__stripes.is-in,
+.sp--coastal .is-in .sp-site__stripes {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.1s var(--expo) 0.15s;
+}
+
+/* ---- Icons echo the badge: a navy ring with a gold line inside it */
+
+.sp--coastal .sp-ico {
+  border-radius: 50%;
+  background: #fffdf9;
+  border: 2px solid var(--sp-text);
+  color: var(--sp-you);
+  box-shadow: inset 0 0 0 2px #fffdf9, inset 0 0 0 3.5px var(--sp-gold);
+}
+
+.sp--coastal .sp-ico--solid {
+  background: var(--sp-text);
+  border-color: var(--sp-text);
+  color: #fffaf0;
+  box-shadow: inset 0 0 0 2px var(--sp-text), inset 0 0 0 3.5px var(--sp-gold);
+}
+
+/* ---- Intro: the greeting set like the badge's small caps line, and the badges themselves */
+
+.sp--coastal .sp-intro__hi {
+  background: none;
+  color: var(--sp-teal);
+  padding: 0;
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  gap: 0.9rem;
+}
+
+.sp--coastal .sp-intro__hi > i {
+  display: none;
+}
+
+.sp--coastal .sp-intro__hi::before,
+.sp--coastal .sp-intro__hi::after {
+  content: "";
+  width: 2.25rem;
+  height: 2px;
+  background: var(--sp-gold);
+  flex-shrink: 0;
+}
+
+.sp--coastal .sp-intro__h {
+  letter-spacing: -0.015em !important;
+  line-height: 1.06;
+}
+
+.sp--coastal .sp-intro__card::after {
+  background: radial-gradient(closest-side, rgb(201 143 18 / 0.2), transparent);
+}
+
+.sp-intro__badges {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: end;
+  max-width: 460px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.sp-intro__badges img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 22px 44px -20px rgb(var(--sp-shade) / calc(1.6 * var(--sp-shade-k)));
+}
+
+.sp-intro__badges img:nth-child(1) {
+  grid-column: 2 / span 10;
+  grid-row: 1;
+}
+
+.sp-intro__badges img:nth-child(2) {
+  grid-column: 1 / span 5;
+  grid-row: 2;
+  margin-top: -34%;
+  z-index: 1;
+}
+
+.sp-intro__badges img:nth-child(3) {
+  grid-column: 8 / span 5;
+  grid-row: 2;
+  margin-top: -34%;
+  z-index: 1;
+}
+
+.sp-intro__badges img:only-child {
+  grid-column: 2 / span 10;
+}
+
+/* ---- Small pieces that assumed a dark ground */
+
+.sp--coastal .sp-loop__pulse {
+  background: var(--sp-gold);
+}
+
+.sp--coastal .sp-chat--q {
+  color: var(--sp-text);
+}
+
+.sp--coastal .sp-row--you,
+.sp--coastal .sp-serp__row--you {
+  box-shadow: 0 14px 30px -18px rgb(12 36 68 / 0.4);
+}
+
+.sp--coastal .sp-browser,
+.sp--coastal .sp-phone,
+.sp--coastal .sp-gcard,
+.sp--coastal .sp-ad,
+.sp--coastal .sp-engines,
+.sp--coastal .sp-chart,
+.sp--coastal .sp-review,
+.sp--coastal .sp-search,
+.sp--coastal .sp-post,
+.sp--coastal .sp-week {
+  box-shadow: 0 22px 44px -26px rgb(12 36 68 / 0.45);
+}
+
+.sp--coastal .sp-browser__body {
+  background:
+    radial-gradient(80% 70% at 90% 0%, rgb(201 143 18 / 0.18), transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, rgb(17 137 140 / 0.16), transparent 65%),
+    var(--sp-device);
+}
+
+.sp--coastal .sp-site__h {
+  font-style: normal;
+  text-transform: none;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+}
+
+.sp--coastal .sp-site__h1 {
+  color: var(--sp-text);
+}
+
+.sp--coastal .sp-site__h2 {
+  color: var(--sp-you);
+  font-style: italic;
+}
+
+.sp--coastal .sp-post__img span {
+  background: var(--sp-text);
+}
+
+/* Blocks that sat on a darker inset now sit on warm sand */
+.sp--coastal .sp-track,
+.sp--coastal .sp-key__stat,
+.sp--coastal .sp-calc {
+  background: linear-gradient(160deg, #f6eedf, #f1e6d2);
+  border-color: rgb(148 82 31 / 0.2);
+}
+
+.sp--coastal .sp-track {
+  background: #fffdf9;
+}
+
+.sp--coastal .sp-factcard {
+  align-content: space-between;
+}
+
+.sp--coastal .sp-post__img--0 {
+  background:
+    radial-gradient(circle at 72% 46%, #f4c95d 0 15%, transparent 15.5%),
+    linear-gradient(180deg, #f8d9a8 0 58%, #11898c 58% 74%, #0b7175 74%);
+}
+
+.sp--coastal .sp-post__img--1 {
+  background:
+    linear-gradient(135deg, transparent 0 62%, rgb(255 255 255 / 0.55) 62% 66%, transparent 66%),
+    linear-gradient(180deg, #dcebe9 0 64%, #c8b28e 64%);
+}
+
+/* ---- Footer and the closing note sit on navy, like the ring of the badge */
+
+.sp--coastal .sp-foot {
+  --sp-mute: rgba(251, 246, 236, 0.82);
+  --sp-you: #6fd3cc;
+  border-top: 3px solid var(--sp-gold);
+}
+
+.sp--coastal .sp-btn--ghost:hover {
+  color: var(--sp-you);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp--coastal .sp-stripes,
+  .sp--coastal .sp-intro__stripes,
+  .sp--coastal .sp-site__stripes {
+    clip-path: none !important;
+  }
+}
+
+/* Title screen: the client's name in the same serif as the rest of the page, so it reads cleanly */
+.sp--coastal .sp-title__client {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+}

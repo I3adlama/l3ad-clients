@@ -361,11 +361,73 @@ export interface ProposalData {
   story?: StoryData;
 }
 
-export type StoryVisual = "website" | "profile" | "ads" | "seo" | "ai";
+export type StoryVisual = "website" | "profile" | "ads" | "seo" | "ai" | "social";
+
+/** A named look for the story layout. Unset keeps the first one (dark, built for Wire Link). */
+export type StoryTheme = "coastal";
+
+/**
+ * The words inside each service illustration. Every field is optional: a proposal
+ * that leaves one out gets the wording the first story proposal shipped with.
+ */
+export interface StoryVisualCopy {
+  website?: {
+    caption?: string;
+    /** Shown in the browser bar; defaults to the client name. */
+    name?: string;
+    nav?: string[];
+    cta?: string;
+    line1?: string;
+    line2?: string;
+    tiles?: { icon: string; label: string }[];
+    speed_label?: string;
+    badges?: { icon: string; label: string }[];
+  };
+  profile?: {
+    caption?: string;
+    name?: string;
+    subtitle?: string;
+    stats?: { icon: string; label: string }[];
+  };
+  ads?: {
+    caption?: string;
+    query?: string;
+    name?: string;
+    checked?: string;
+    areas?: string;
+    chips?: { icon: string; label: string }[];
+  };
+  seo?: {
+    caption?: string;
+    query?: string;
+    title?: string;
+    sub?: string;
+  };
+  ai?: {
+    caption?: string;
+    question?: string;
+    lead?: string;
+    name?: string;
+    you?: string;
+    engines?: string[];
+  };
+  social?: {
+    caption?: string;
+    pages?: { name: string; handle: string; logo?: string; post: string; tag: string }[];
+    week?: { day: string; label: string; icon: string }[];
+    chips?: { icon: string; label: string }[];
+  };
+}
 
 export interface StoryData {
+  /** Optional look. Unset renders the original dark layout. */
+  theme?: StoryTheme;
   greeting_name: string;
   client_logo?: string;
+  /** Round brand badges shown in place of the single wide logo (a client with more than one brand). */
+  client_logos?: { src: string; alt: string }[];
+  /** Per-proposal wording for the service illustrations. */
+  visuals?: StoryVisualCopy;
   headline: string;
   sub: string;
   date: string;
@@ -375,6 +437,8 @@ export interface StoryData {
     bars_caption?: string;
     bars?: { label: string; value: number; display?: string; highlight?: boolean }[];
     value: number;
+    /** Decimal places to show, for a figure such as 15.5. Default 0. */
+    decimals?: number;
     prefix?: string;
     suffix?: string;
     label: string;
@@ -394,7 +458,7 @@ export interface StoryData {
     works: string;
     expect: string;
   }[];
-  loop: { heading: string; body: string; steps: string[] };
+  loop: { heading: string; body: string; steps: string[]; icons?: string[]; back?: string };
   /** Optional closer before pricing: the one strategic finding from our own measurements. */
   key?: {
     heading: string;
@@ -425,9 +489,23 @@ export interface StoryData {
       price: string;
       rows: { label: string; detail: string; price: string }[];
     };
-    ad_budget: { label: string; price: string; note: string };
+    ad_budget: { label: string; price: string; note: string; icon?: string };
     terms: string;
-    calc: { monthly_total: number; ad_budget: number; default_job: number; note: string };
+    calc: {
+      monthly_total: number;
+      ad_budget: number;
+      default_job: number;
+      note: string;
+      /** Optional wording and range for the slider; defaults are written for a trade that sells jobs. */
+      question?: string;
+      slider_label?: string;
+      unit?: string;
+      units?: string;
+      out_label?: string;
+      min?: number;
+      max?: number;
+      step?: number;
+    };
   };
   needs_heading: string;
   needs_sub: string;
@@ -435,7 +513,7 @@ export interface StoryData {
   steps_heading: string;
   steps: { title: string; detail: string; icon?: string }[];
   note: string;
-  cta: { label: string; email: string; phone: string; phone_display: string };
+  cta: { label: string; email: string; phone: string; phone_display: string; subject?: string };
 }
 
 export const SLIDE_LABELS = [
