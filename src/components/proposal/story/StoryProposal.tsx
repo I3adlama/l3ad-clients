@@ -361,6 +361,45 @@ function Loop({ story }: { story: StoryData }) {
 
 const TL_ICONS = ["bi-rocket-takeoff-fill", "bi-telephone-inbound-fill", "bi-clipboard-data-fill", "bi-sun-fill"];
 
+/** Optional: where visitors will come from, one card per source. Reuses the timeline card. */
+function Sources({ story }: { story: StoryData }) {
+  const src = story.sources;
+  if (!src || src.items.length === 0) return null;
+  return (
+    <Section heading={src.heading} lede={src.lede} id="sources">
+      <Stagger className="sp-tl sp-tl--src" step={0.1}>
+        {src.items.map((t, i) => (
+          <div key={i} className={`sp-tl__card sp-tl__card--${i % 4}`}>
+            <div className="sp-tl__top">
+              <span className="sp-ico" aria-hidden>
+                <i className={t.icon || "bi-signpost-2"} />
+              </span>
+              <span className="sp-tl__when">{t.when}</span>
+            </div>
+            <h3>{t.title}</h3>
+            <ul>
+              {t.points.map((p, j) => (
+                <li key={j}>
+                  <i className="bi-check2" aria-hidden />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </Stagger>
+      {src.note && (
+        <Reveal>
+          <p className="sp-fine sp-fine--boxed">
+            <i className="bi-info-circle" aria-hidden />
+            {src.note}
+          </p>
+        </Reveal>
+      )}
+    </Section>
+  );
+}
+
 function Timeline({ story }: { story: StoryData }) {
   return (
     <Section heading={story.timeline_heading}>
@@ -687,6 +726,7 @@ export default function StoryProposal({ data, clientName }: { data: ProposalData
           <Title data={data} />
           <Intro story={story} clientName={clientName} />
           <Facts story={story} />
+          <Sources story={story} />
           <Services story={story} clientName={clientName} />
           <Loop story={story} />
           <Timeline story={story} />

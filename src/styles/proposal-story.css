@@ -2082,6 +2082,13 @@
   }
 }
 
+/* The sources grid: three across, so six cards sit in two even rows */
+@media (min-width: 1080px) {
+  .sp-tl--src {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 .sp-tl__card {
   height: 100%;
   background: var(--sp-inner);
@@ -2156,6 +2163,13 @@
 @media (min-width: 960px) {
   .sp-proof {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Two proof cards share the row, so no column is left empty */
+@media (min-width: 760px) {
+  .sp-proof:has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 

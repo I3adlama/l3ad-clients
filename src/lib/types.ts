@@ -468,6 +468,13 @@ export interface StoryData {
     moves: { icon: string; title: string; body: string }[];
     footnote?: string;
   };
+  /** Optional: where visitors will come from. One card per source, shown after the facts. */
+  sources?: {
+    heading: string;
+    lede?: string;
+    items: { when: string; title: string; points: string[]; icon?: string }[];
+    note?: string;
+  };
   timeline_heading: string;
   timeline: { when: string; title: string; points: string[]; icon?: string }[];
   timeline_note: string;
