@@ -899,3 +899,9 @@
     align-items: center;
   }
 }
+
+/* The four-strand bar that draws across the top as the page scrolls is Wire Link's cable.
+   This theme does not use it. */
+.sp--coastal .sp-rail {
+  display: none;
+}
